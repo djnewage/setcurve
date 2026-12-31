@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import { getEnergyLabel } from "@/lib/energyLabel";
 import type { Track } from "@/lib/track";
 
 interface CrateTableProps {
@@ -93,42 +94,60 @@ export default function CrateTable({
         </thead>
         <tbody>
           {visibleTracks.map((track) => (
-            <tr key={track.id} className="border-t border-elevated">
-              <td className="truncate py-1.5 pr-2">
-                <span className="block truncate text-sm">{track.title}</span>
-                <span className="block truncate text-faint">
-                  {track.artist}
-                </span>
-              </td>
-              <td className="font-mono">{track.key ?? "—"}</td>
-              <td className="font-mono">{track.bpm}</td>
-              <td className="font-mono" title={track.energyReason}>
-                {track.energyReason && "~"}
-                {track.energy ?? (
-                  <span className="whitespace-nowrap font-sans text-stretch">
-                    Not rated
+            <Fragment key={track.id}>
+              <tr className="border-t border-elevated">
+                <td className="truncate py-1.5 pr-2">
+                  <span className="block truncate text-sm">{track.title}</span>
+                  <span className="block truncate text-faint">
+                    {track.artist}
                   </span>
-                )}
-              </td>
-              <td className="text-right">
-                <button
-                  type="button"
-                  aria-label={`Edit ${track.title}`}
-                  onClick={() => onEdit(track)}
-                  className="p-1 text-accent hover:underline"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Delete ${track.title}`}
-                  onClick={() => onDelete(track)}
-                  className="p-1 text-faint hover:text-clash"
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
+                </td>
+                <td className="font-mono">{track.key ?? "—"}</td>
+                <td className="font-mono">{track.bpm}</td>
+                <td>
+                  {track.energy === null ? (
+                    <span className="whitespace-nowrap text-stretch">
+                      Not rated
+                    </span>
+                  ) : (
+                    <>
+                      <span className="font-mono">
+                        {track.energyReason && "~"}
+                        {track.energy}
+                      </span>
+                      <span className="block text-faint">
+                        {getEnergyLabel(track.energy)}
+                      </span>
+                    </>
+                  )}
+                </td>
+                <td className="text-right">
+                  <button
+                    type="button"
+                    aria-label={`Edit ${track.title}`}
+                    onClick={() => onEdit(track)}
+                    className="p-1 text-accent hover:underline"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Delete ${track.title}`}
+                    onClick={() => onDelete(track)}
+                    className="p-1 text-faint hover:text-clash"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              {track.energyReason && (
+                <tr>
+                  <td colSpan={5} className="pb-1.5 text-soft">
+                    {track.energyReason}
+                  </td>
+                </tr>
+              )}
+            </Fragment>
           ))}
         </tbody>
       </table>

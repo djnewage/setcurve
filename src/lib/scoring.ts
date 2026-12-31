@@ -1,3 +1,4 @@
+import { getEnergyLabel } from "./energyLabel";
 import type { Track } from "./track";
 
 export interface Weights {
@@ -140,17 +141,18 @@ export function getEnergyMatch(
   const trackEnergy = energy ?? UNRATED_ENERGY;
   const gap = trackEnergy - targetEnergy;
   const strength = Math.max(0, 1 - Math.abs(gap) / ENERGY_RANGE);
-  const label = energy === null ? " (not rated yet)" : "";
+  const label = energy === null ? "not rated yet" : getEnergyLabel(energy);
+  const energyText = `Energy ${trackEnergy} (${label})`;
 
   if (gap === 0) {
-    return { strength, reason: `Energy ${trackEnergy}, on the curve${label}` };
+    return { strength, reason: `${energyText}, on the curve` };
   }
 
   const direction = gap > 0 ? "above" : "below";
 
   return {
     strength,
-    reason: `Energy ${trackEnergy}, ${Math.abs(gap)} ${direction} the curve${label}`,
+    reason: `${energyText}, ${Math.abs(gap)} ${direction} the curve`,
   };
 }
 

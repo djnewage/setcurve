@@ -91,7 +91,7 @@ describe("total", () => {
 
     expect(total).toBe(Math.round(points));
     expect(parts[0].reason).toBe("Keys clash, 8A to 2A");
-    expect(parts[2].reason).toBe("Energy 9, 2 above the curve");
+    expect(parts[2].reason).toBe("Energy 9 (Peak), 2 above the curve");
   });
 
   test("takes points off for an artist inside a combined name", () => {

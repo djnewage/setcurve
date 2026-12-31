@@ -1,3 +1,4 @@
+import { getEnergyLabel } from "@/lib/energyLabel";
 import { getSuggestions, GOOD_TOTAL } from "@/lib/scoring";
 import type { Track } from "@/lib/track";
 import { useSetStore } from "@/stores/setStore";
@@ -36,7 +37,7 @@ export default function NextTracks({
         </h2>
         <p className="min-w-0 flex-1 truncate text-xs text-faint">
           {currentTitle && `After ${currentTitle}, `}aiming for energy{" "}
-          {targetEnergy}
+          {targetEnergy} ({getEnergyLabel(targetEnergy)})
         </p>
         {skippedIds.length > 0 && (
           <button

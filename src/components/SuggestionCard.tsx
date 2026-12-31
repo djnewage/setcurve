@@ -44,6 +44,12 @@ export default function SuggestionCard({
           </div>
         ))}
       </dl>
+      {track.energyReason && (
+        <p className="mb-2 text-xs text-soft">
+          <span className="text-faint">Claude&apos;s take:</span>{" "}
+          {track.energyReason}
+        </p>
+      )}
       {note && <p className="mb-2 text-xs text-stretch">{note}</p>}
       <div className="flex gap-2 text-sm">
         <button
