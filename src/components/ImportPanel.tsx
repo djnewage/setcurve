@@ -1,21 +1,17 @@
 import { useState, type ChangeEvent } from "react";
 import { readTracks, type ImportResult } from "@/lib/importTracks";
 import { reportError } from "@/lib/reportError";
-import type { NewTrack } from "@/lib/track";
+import { useCrateStore } from "@/stores/crateStore";
 
 interface ImportPanelProps {
-  crate: NewTrack[];
-  onSave: (tracks: NewTrack[]) => Promise<void>;
   onClose: () => void;
 }
 
 const STARTER_CRATE_URL = "/starter-crate.json";
 
-export default function ImportPanel({
-  crate,
-  onSave,
-  onClose,
-}: ImportPanelProps) {
+export default function ImportPanel({ onClose }: ImportPanelProps) {
+  const crate = useCrateStore((state) => state.tracks);
+  const addTracks = useCrateStore((state) => state.addTracks);
   const [preview, setPreview] = useState<ImportResult | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -63,10 +59,10 @@ export default function ImportPanel({
     setIsSaving(true);
 
     try {
-      await onSave(preview.tracks);
+      await addTracks(preview.tracks);
       onClose();
     } catch {
-      // The parent has already reported the error
+      // The store has already reported the error
       setErrorMessage("Those tracks didn't save. Please try again.");
       setIsSaving(false);
     }

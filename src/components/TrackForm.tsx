@@ -50,7 +50,7 @@ export default function TrackForm({ track, onSave, onClose }: TrackFormProps) {
       });
       onClose();
     } catch {
-      // The parent has already reported the error
+      // The store has already reported the error
       setErrorMessage("That didn't save. What you typed is still here.");
       setHasFailed(true);
       setIsSaving(false);

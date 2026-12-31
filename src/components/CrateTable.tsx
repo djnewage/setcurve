@@ -16,16 +16,9 @@ const columns: { name: SortColumn; label: string }[] = [
   { name: "energy", label: "Energy" },
 ];
 
-// Sorts text by letter and keys and numbers by value, so 2A comes before 10A
-function compareTracks(
-  firstTrack: Track,
-  secondTrack: Track,
-  sortColumn: SortColumn,
-): number {
-  const firstValue = String(firstTrack[sortColumn] ?? "");
-  const secondValue = String(secondTrack[sortColumn] ?? "");
-
-  return firstValue.localeCompare(secondValue, undefined, { numeric: true });
+// Compares numbers inside text by value, so 2A comes before 10A
+function compareText(firstText: string, secondText: string): number {
+  return firstText.localeCompare(secondText, undefined, { numeric: true });
 }
 
 export default function CrateTable({
@@ -43,7 +36,10 @@ export default function CrateTable({
       `${title} ${artist}`.toLowerCase().includes(lowerCaseSearchTerm),
     )
     .sort((firstTrack, secondTrack) => {
-      const order = compareTracks(firstTrack, secondTrack, sortColumn);
+      const order = compareText(
+        String(firstTrack[sortColumn] ?? ""),
+        String(secondTrack[sortColumn] ?? ""),
+      );
 
       return isDescending ? -order : order;
     });
