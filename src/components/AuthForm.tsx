@@ -8,6 +8,7 @@ import {
 import { getAuthMessage, isExpectedAuthError } from "@/lib/authMessages";
 import { auth } from "@/lib/firebaseClient";
 import { reportError } from "@/lib/reportError";
+import ThemeToggle from "./ThemeToggle";
 
 export default function AuthForm() {
   const [email, setEmail] = useState("");
@@ -51,7 +52,7 @@ export default function AuthForm() {
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-6 p-6">
       <header>
         <h1 className="text-3xl font-semibold">
-          Set<span className="text-blue-400">curve</span>
+          Set<span className="text-accent">curve</span>
         </h1>
         <p className="mt-2 text-soft">
           Shape the energy of the night, then find the next track by key, BPM
@@ -98,10 +99,13 @@ export default function AuthForm() {
       <button
         type="button"
         onClick={handleSwitch}
-        className="text-sm text-blue-400 hover:underline"
+        className="text-sm text-accent hover:underline"
       >
         {switchLabel}
       </button>
+      <div className="text-center">
+        <ThemeToggle />
+      </div>
     </main>
   );
 }

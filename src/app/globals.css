@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Styles that start with light: apply only in the light theme */
+@custom-variant light (&:where([data-theme="light"] *));
+
+/* The dark theme, used unless the visitor switches */
 @theme {
   --color-app: oklch(0.129 0.006 286);
   --color-surface: oklch(0.21 0.006 286);
@@ -11,10 +15,28 @@
   --color-good: oklch(0.808 0.114 152);
   --color-stretch: oklch(0.827 0.107 82);
   --color-clash: oklch(0.808 0.114 25);
+  --color-accent: oklch(0.707 0.165 255);
+  --color-accent-soft: oklch(0.282 0.091 268);
 }
 
 :root {
   color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-app: oklch(0.985 0.002 286);
+  --color-surface: oklch(1 0 0);
+  --color-elevated: oklch(0.93 0.004 286);
+  --color-line: oklch(0.85 0.008 286);
+  --color-ink: oklch(0.21 0.006 286);
+  --color-soft: oklch(0.37 0.013 286);
+  --color-faint: oklch(0.48 0.015 286);
+  --color-good: oklch(0.47 0.12 152);
+  --color-stretch: oklch(0.48 0.11 65);
+  --color-clash: oklch(0.5 0.19 25);
+  --color-accent: oklch(0.5 0.2 262);
+  --color-accent-soft: oklch(0.93 0.035 255);
 }
 
 body {

@@ -42,7 +42,7 @@ export default function NextTracks({
           <button
             type="button"
             onClick={clearSkipped}
-            className="text-xs text-blue-400 hover:underline"
+            className="text-xs text-accent hover:underline"
           >
             Bring back {skippedIds.length} skipped
           </button>

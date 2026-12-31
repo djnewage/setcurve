@@ -14,6 +14,7 @@ Sign up with any email and a password, then choose **Use the starter crate** to 
 - **Set builder:** drag the energy curve, then add one of the top three next tracks.
 - **Fill the rest:** one button fills the empty slots and leaves your own picks alone.
 - **Clash warnings:** each mix is marked good, a stretch or a clash, and checked again when you reorder.
+- **Light and dark themes:** the choice is remembered in the browser.
 - **Error reporting:** browser and server errors go to Sentry without emails or IP addresses.
 
 ## How a track is scored

@@ -15,11 +15,11 @@ export default function EnergyCurve({
 }: EnergyCurveProps) {
   const getBarStyle = (slot: number) => {
     if (slot < filledCount) {
-      return "bg-blue-600";
+      return "bg-blue-600 text-white";
     }
 
     if (slot === filledCount) {
-      return "border border-dashed border-blue-400 bg-blue-950";
+      return "border border-dashed border-accent bg-accent-soft";
     }
 
     return "bg-line";
@@ -67,7 +67,7 @@ export default function EnergyCurve({
             />
             <div
               style={{ height: `${energy * 10}%` }}
-              className={`absolute inset-x-0 bottom-0 rounded-t pt-0.5 text-center font-mono text-xs peer-focus-visible:outline-2 peer-focus-visible:outline-blue-300 ${getBarStyle(slot)}`}
+              className={`absolute inset-x-0 bottom-0 rounded-t pt-0.5 text-center font-mono text-xs peer-focus-visible:outline-2 peer-focus-visible:outline-accent ${getBarStyle(slot)}`}
             >
               {energy}
             </div>

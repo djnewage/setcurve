@@ -115,7 +115,7 @@ export default function CrateTable({
                   type="button"
                   aria-label={`Edit ${track.title}`}
                   onClick={() => onEdit(track)}
-                  className="p-1 text-blue-400 hover:underline"
+                  className="p-1 text-accent hover:underline"
                 >
                   Edit
                 </button>

@@ -44,7 +44,7 @@ export default function RatingStatus() {
       <button
         type="button"
         onClick={rateEnergy}
-        className="text-blue-400 underline"
+        className="text-accent underline"
       >
         {hasFailed ? "Retry" : "Rate with Claude"}
       </button>
