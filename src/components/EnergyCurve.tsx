@@ -43,7 +43,8 @@ export default function EnergyCurve({
       <header className="flex flex-wrap items-center gap-2">
         <h2 className="font-medium">Energy curve</h2>
         <p className="min-w-48 flex-1 text-xs text-faint">
-          How hard each track should hit, from 1 to 10. Drag a bar to change it.
+          The energy you want at each point in the night. Picks are matched to
+          it. Drag a bar to change it.
         </p>
         <button
           type="button"
