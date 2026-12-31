@@ -2,9 +2,11 @@
 
 A set planner for working DJs. Load a crate, shape the energy of the night, and get the next track with a reason for each pick.
 
+I'm a working DJ. Choosing the next track means weighing its key, its speed and the energy of the room, all while the current one is playing. I built Setcurve to help plan that before the night starts.
+
 **Live app:** https://setcurve-dj.vercel.app
 
-Sign up with any email and a password, then choose **Use the starter crate** to load 46 tracks from a real Serato library.
+Sign up with any email and a password, then choose **Use the starter crate** to load 46 tracks from my own DJ library.
 
 ## What works
 
@@ -26,18 +28,15 @@ Sign up with any email and a password, then choose **Use the starter crate** to 
 | Energy  | 25     | On the curve                                                      |
 | Variety | 10     | Artist not in the last three tracks                               |
 
-The scoring is plain, tested code in `src/lib/scoring.ts`, so the same crate always gives the same picks and each one can be explained. Claude only estimates energy, because Serato doesn't store it. If Claude can't answer, tracks count as 5, say "Not rated" and can be retried.
+The scoring is plain, tested code in `src/lib/scoring.ts`, so the same crate always gives the same picks and each one can be explained. Claude only estimates energy, because DJ software doesn't usually store it. If Claude can't answer, tracks count as 5, say "Not rated" and can be retried.
 
 "Fill the rest" keeps the best five partial sets at each step, because the best next track can lead to a dead end.
 
 ## What's incomplete
 
-- **Energy is an estimate.** Claude reads the song details and doesn't hear the audio.
-- **One set per account.** You can't save several sets or export one to Serato.
-- **Fixed scoring weights.** I cut the sliders for tuning them to keep the time for testing the main path.
-- **Reordering uses buttons.** I cut drag and drop because buttons also work with a keyboard.
+- **One set per account.** Saving several sets is what I'd build next.
 - **No email verification.** Anyone can sign up without proving they own the email.
-- **Sign-in, saving and the screens were tested by hand.** The unit tests cover the scoring, mixes, import, ratings, energy notes and set filling.
+- **Energy is an estimate.** Claude reads the song details and doesn't hear the audio.
 
 ## Run it
 
@@ -50,7 +49,7 @@ You need Node 22.12 or newer, a Firebase project with email sign-in and Firestor
 
 ## Test it
 
-`npm test`
+`npm test` covers the scoring, mixes, import, ratings, energy notes and set filling. I tested sign-in, saving and the screens by hand.
 
 ## Built with
 
