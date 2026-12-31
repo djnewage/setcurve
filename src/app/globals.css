@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  --color-app: oklch(0.129 0.006 286);
+  --color-surface: oklch(0.21 0.006 286);
+  --color-elevated: oklch(0.274 0.006 286);
+  --color-line: oklch(0.37 0.013 286);
+  --color-ink: oklch(0.968 0.007 286);
+  --color-soft: oklch(0.871 0.006 286);
+  --color-faint: oklch(0.705 0.015 286);
+  --color-good: oklch(0.808 0.114 152);
+  --color-stretch: oklch(0.827 0.107 82);
+  --color-clash: oklch(0.808 0.114 25);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-app);
+  color: var(--color-ink);
+}
