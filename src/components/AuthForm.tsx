@@ -55,9 +55,10 @@ export default function AuthForm() {
         <h1 className="text-3xl font-semibold">
           Set<span className="text-accent">curve</span>
         </h1>
-        <p className="mt-2 text-soft">
-          Shape the energy of the night, then find the next track by key, BPM
-          and energy.
+        <p className="mt-2 text-lg font-medium">Plan your next DJ set.</p>
+        <p className="mt-1 text-soft">
+          Shape the energy of the night, and get the next track with a reason
+          for each pick. Built by a working DJ.
         </p>
       </header>
 
