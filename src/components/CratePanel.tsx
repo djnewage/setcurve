@@ -3,6 +3,7 @@ import type { NewTrack, Track } from "@/lib/track";
 import { useCrateStore } from "@/stores/crateStore";
 import CrateTable from "./CrateTable";
 import ImportPanel from "./ImportPanel";
+import RatingStatus from "./RatingStatus";
 import TrackForm from "./TrackForm";
 
 type OpenForm = "none" | "import" | "add" | "edit";
@@ -79,6 +80,7 @@ export default function CratePanel() {
         />
       )}
 
+      <RatingStatus />
       {tracks.length ? (
         <CrateTable
           tracks={tracks}

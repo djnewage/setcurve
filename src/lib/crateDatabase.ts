@@ -19,7 +19,9 @@ export async function getTracks(userId: string): Promise<Track[]> {
   const snapshot = await getDocs(getTracksCollection(userId));
 
   return snapshot.docs.map((trackDocument) => ({
-    ...(trackDocument.data() as NewTrack),
+    // Tracks saved before ratings existed have no reason
+    energyReason: "",
+    ...(trackDocument.data() as Omit<NewTrack, "energyReason">),
     id: trackDocument.id,
   }));
 }

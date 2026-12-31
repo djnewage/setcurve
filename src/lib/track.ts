@@ -7,6 +7,8 @@ export interface NewTrack {
   bpm: number;
   // From 1 to 10, or null until it's rated
   energy: number | null;
+  // Why Claude chose the score, or empty when a person set it
+  energyReason: string;
 }
 
 export interface Track extends NewTrack {

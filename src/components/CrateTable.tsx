@@ -102,7 +102,8 @@ export default function CrateTable({
               </td>
               <td className="font-mono">{track.key ?? "—"}</td>
               <td className="font-mono">{track.bpm}</td>
-              <td className="font-mono">
+              <td className="font-mono" title={track.energyReason}>
+                {track.energyReason && "~"}
                 {track.energy ?? (
                   <span className="whitespace-nowrap font-sans text-stretch">
                     Not rated

@@ -17,6 +17,7 @@ function makeTrack(details: Partial<Track>): Track {
     key: "8A",
     bpm: 128,
     energy: 7,
+    energyReason: "",
     ...details,
   };
 }

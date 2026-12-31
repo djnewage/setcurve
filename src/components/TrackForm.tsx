@@ -37,6 +37,9 @@ export default function TrackForm({ track, onSave, onClose }: TrackFormProps) {
       return;
     }
 
+    const newEnergy = readEnergy(Number(energy));
+    const isSameEnergy = newEnergy === track?.energy;
+
     setIsSaving(true);
 
     try {
@@ -46,7 +49,8 @@ export default function TrackForm({ track, onSave, onClose }: TrackFormProps) {
         genre: genre.trim(),
         key: readKey(key),
         bpm: Number(bpm),
-        energy: readEnergy(Number(energy)),
+        energy: newEnergy,
+        energyReason: isSameEnergy ? track.energyReason : "",
       });
       onClose();
     } catch {
@@ -124,6 +128,11 @@ export default function TrackForm({ track, onSave, onClose }: TrackFormProps) {
           />
         </label>
       </div>
+      {track?.energyReason && (
+        <p className="text-xs text-faint">
+          Claude&apos;s estimate: {track.energyReason}
+        </p>
+      )}
       <p role="alert" className="text-clash empty:hidden">
         {errorMessage}
       </p>

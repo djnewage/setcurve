@@ -62,6 +62,7 @@ export function readTracks(
       key: readKey(row.key),
       bpm: Number(row.bpm),
       energy: readEnergy(row.energy),
+      energyReason: "",
     };
     const skipRow = (reason: string) => {
       skippedRows.push({ rowNumber: index + 1, title: track.title, reason });
