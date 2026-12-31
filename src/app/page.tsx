@@ -5,6 +5,7 @@ import * as Sentry from "@sentry/nextjs";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import AppHeader from "@/components/AppHeader";
 import AuthForm from "@/components/AuthForm";
+import Planner from "@/components/Planner";
 import { auth } from "@/lib/firebaseClient";
 import { reportError } from "@/lib/reportError";
 
@@ -42,7 +43,7 @@ export default function Home() {
   return (
     <>
       <AppHeader email={user.email ?? ""} onSignOut={handleSignOut} />
-      <main className="p-6 text-soft">Your crate goes here.</main>
+      <Planner key={user.uid} userId={user.uid} />
     </>
   );
 }
