@@ -6,18 +6,12 @@ import {
   updateDoc,
   writeBatch,
 } from "firebase/firestore";
+import { checkConnection } from "./checkConnection";
 import { database } from "./firebaseClient";
 import type { NewTrack, Track } from "./track";
 
 function getTracksCollection(userId: string) {
   return collection(database, "users", userId, "tracks");
-}
-
-// Firestore waits for a connection instead of failing, so this fails for it
-function checkConnection(): void {
-  if (!navigator.onLine) {
-    throw new Error("There is no internet connection");
-  }
 }
 
 // Gets every track in the user's crate

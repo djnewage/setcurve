@@ -57,6 +57,9 @@ export const DEFAULT_WEIGHTS: Weights = {
 
 export const UNRATED_ENERGY = 5;
 
+// A key clash can score 67 at most, so anything lower has a real problem
+export const GOOD_TOTAL = 68;
+
 const CAMELOT_HOURS = 12;
 const NEIGHBOR_STRENGTH = 0.85;
 const CLASH_STRENGTH = 0.05;
