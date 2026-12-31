@@ -11,6 +11,8 @@ interface SetState {
   trackIds: string[];
   curve: number[];
   skippedIds: string[];
+  // The tracks that Remove all took out, kept until the next change
+  removedIds: string[];
   isLoading: boolean;
   hasLoadFailed: boolean;
   saveStatus: SaveStatus;
@@ -20,6 +22,8 @@ interface SetState {
   addToSet: (trackId: string) => void;
   removeFromSet: (trackId: string) => void;
   swapTracks: (firstId: string, secondId: string) => void;
+  removeAll: () => void;
+  undoRemoveAll: () => void;
   skipTrack: (trackId: string) => void;
   clearSkipped: () => void;
   setEnergy: (slot: number, energy: number) => void;
@@ -37,7 +41,12 @@ let saveTimer: ReturnType<typeof setTimeout> | undefined;
 export const useSetStore = create<SetState>()((set, get) => {
   // Waits for a pause in the changes, so dragging a bar saves only once
   const changeSet = (changes: Partial<SetState>) => {
-    set({ fillStatus: "idle", ...changes, saveStatus: "saving" });
+    set({
+      fillStatus: "idle",
+      removedIds: [],
+      ...changes,
+      saveStatus: "saving",
+    });
     clearTimeout(saveTimer);
     saveTimer = setTimeout(get().saveNow, SAVE_DELAY);
   };
@@ -47,6 +56,7 @@ export const useSetStore = create<SetState>()((set, get) => {
     trackIds: [],
     curve: DEFAULT_CURVE,
     skippedIds: [],
+    removedIds: [],
     isLoading: true,
     hasLoadFailed: false,
     saveStatus: "saved",
@@ -59,6 +69,7 @@ export const useSetStore = create<SetState>()((set, get) => {
         trackIds: [],
         curve: DEFAULT_CURVE,
         skippedIds: [],
+        removedIds: [],
         isLoading: true,
         hasLoadFailed: false,
         saveStatus: "saved",
@@ -116,6 +127,15 @@ export const useSetStore = create<SetState>()((set, get) => {
           .with(secondIndex, firstId),
         skippedIds: [],
       });
+    },
+
+    // Keeps the curve, so the night can be filled again in the same shape
+    removeAll: () => {
+      changeSet({ trackIds: [], skippedIds: [], removedIds: get().trackIds });
+    },
+
+    undoRemoveAll: () => {
+      changeSet({ trackIds: get().removedIds, skippedIds: [] });
     },
 
     // Skips last until the next track is added, so they aren't saved

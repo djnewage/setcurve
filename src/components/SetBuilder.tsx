@@ -3,6 +3,7 @@ import { useSetStore } from "@/stores/setStore";
 import EnergyCurve from "./EnergyCurve";
 import FillButton from "./FillButton";
 import NextTracks from "./NextTracks";
+import RemoveAllButton from "./RemoveAllButton";
 import SaveStatus from "./SaveStatus";
 import SetList from "./SetList";
 
@@ -35,13 +36,14 @@ export default function SetBuilder() {
       />
 
       <section className="flex flex-col gap-2">
-        <header className="flex items-center gap-2">
+        <header className="flex items-center gap-4">
           <h2 className="flex-1 font-medium">
             Your set{" "}
             <span className="font-mono text-faint">
               {setTracks.length}/{curve.length}
             </span>
           </h2>
+          <RemoveAllButton />
           <SaveStatus />
         </header>
         <SetList
