@@ -1,4 +1,5 @@
 import { getEnergyLabel } from "@/lib/energyLabel";
+import EnergyBar from "./EnergyBar";
 
 interface EnergyCurveProps {
   curve: number[];
@@ -83,24 +84,13 @@ export default function EnergyCurve({
         </ul>
         <div className="flex h-32 min-w-0 flex-1 gap-1">
           {curve.map((energy, slot) => (
-            <div key={slot} className="relative min-w-0 flex-1">
-              {/* The slider is see-through and sits over the bar it controls */}
-              <input
-                type="range"
-                min="1"
-                max="10"
-                aria-label={`Energy for track ${slot + 1}`}
-                value={energy}
-                onChange={(event) => onChange(slot, Number(event.target.value))}
-                className="peer absolute inset-0 z-10 h-full w-full cursor-ns-resize touch-none opacity-0 [direction:rtl] [writing-mode:vertical-lr]"
-              />
-              <div
-                style={{ height: `${energy * 10}%` }}
-                className={`absolute inset-x-0 bottom-0 rounded-t pt-0.5 text-center font-mono text-xs peer-focus-visible:outline-2 peer-focus-visible:outline-accent ${getBarStyle(slot)}`}
-              >
-                {energy}
-              </div>
-            </div>
+            <EnergyBar
+              key={slot}
+              energy={energy}
+              label={`Energy for track ${slot + 1}`}
+              barStyle={getBarStyle(slot)}
+              onChange={(newEnergy) => onChange(slot, newEnergy)}
+            />
           ))}
         </div>
       </div>
