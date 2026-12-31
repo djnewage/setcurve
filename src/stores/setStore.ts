@@ -1,8 +1,10 @@
 import { create } from "zustand";
 import { reportError } from "@/lib/reportError";
+import { requestFill } from "@/lib/serverRequests";
 import { getSet, saveSet } from "@/lib/setDatabase";
 
 type SaveStatus = "saved" | "saving" | "failed";
+type FillStatus = "idle" | "filling" | "failed" | "ranOut";
 
 interface SetState {
   userId: string;
@@ -12,6 +14,7 @@ interface SetState {
   isLoading: boolean;
   hasLoadFailed: boolean;
   saveStatus: SaveStatus;
+  fillStatus: FillStatus;
   loadSet: (userId: string) => Promise<void>;
   saveNow: () => Promise<void>;
   addToSet: (trackId: string) => void;
@@ -22,6 +25,7 @@ interface SetState {
   setEnergy: (slot: number, energy: number) => void;
   addSlot: () => void;
   removeSlot: () => void;
+  fillRest: () => Promise<void>;
 }
 
 const DEFAULT_CURVE = [4, 5, 6, 6, 7, 8, 9, 9, 7, 5];
@@ -33,7 +37,7 @@ let saveTimer: ReturnType<typeof setTimeout> | undefined;
 export const useSetStore = create<SetState>()((set, get) => {
   // Waits for a pause in the changes, so dragging a bar saves only once
   const changeSet = (changes: Partial<SetState>) => {
-    set({ ...changes, saveStatus: "saving" });
+    set({ fillStatus: "idle", ...changes, saveStatus: "saving" });
     clearTimeout(saveTimer);
     saveTimer = setTimeout(get().saveNow, SAVE_DELAY);
   };
@@ -46,6 +50,7 @@ export const useSetStore = create<SetState>()((set, get) => {
     isLoading: true,
     hasLoadFailed: false,
     saveStatus: "saved",
+    fillStatus: "idle",
 
     loadSet: async (userId) => {
       clearTimeout(saveTimer);
@@ -57,6 +62,7 @@ export const useSetStore = create<SetState>()((set, get) => {
         isLoading: true,
         hasLoadFailed: false,
         saveStatus: "saved",
+        fillStatus: "idle",
       });
 
       try {
@@ -136,6 +142,38 @@ export const useSetStore = create<SetState>()((set, get) => {
 
       if (curve.length > Math.max(1, trackIds.length)) {
         changeSet({ curve: curve.slice(0, -1) });
+      }
+    },
+
+    fillRest: async () => {
+      const { trackIds, curve } = get();
+      // True once the set changes or someone else signs in
+      const hasChanged = () =>
+        get().trackIds !== trackIds || get().curve !== curve;
+
+      set({ fillStatus: "filling" });
+
+      try {
+        const addedIds = await requestFill({ trackIds, curve });
+
+        if (hasChanged()) {
+          return;
+        }
+
+        const newTrackIds = [...trackIds, ...addedIds];
+        const hasRunOut = newTrackIds.length < curve.length;
+
+        changeSet({
+          trackIds: newTrackIds,
+          skippedIds: [],
+          fillStatus: hasRunOut ? "ranOut" : "idle",
+        });
+      } catch (error) {
+        reportError("fill the set", error);
+
+        if (!hasChanged()) {
+          set({ fillStatus: "failed" });
+        }
       }
     },
   };

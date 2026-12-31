@@ -1,6 +1,7 @@
 import { useCrateStore } from "@/stores/crateStore";
 import { useSetStore } from "@/stores/setStore";
 import EnergyCurve from "./EnergyCurve";
+import FillButton from "./FillButton";
 import NextTracks from "./NextTracks";
 import SaveStatus from "./SaveStatus";
 import SetList from "./SetList";
@@ -54,11 +55,14 @@ export default function SetBuilder() {
         </p>
       )}
       {!isFull && crate.length > 0 && (
-        <NextTracks
-          crate={crate}
-          setTracks={setTracks}
-          targetEnergy={curve[setTracks.length]}
-        />
+        <>
+          <FillButton />
+          <NextTracks
+            crate={crate}
+            setTracks={setTracks}
+            targetEnergy={curve[setTracks.length]}
+          />
+        </>
       )}
     </section>
   );

@@ -7,7 +7,7 @@ import {
 } from "@/lib/crateDatabase";
 import type { EnergyRating } from "@/lib/energyRatings";
 import { reportError } from "@/lib/reportError";
-import { requestRatings } from "@/lib/requestRatings";
+import { requestRatings } from "@/lib/serverRequests";
 import type { NewTrack, Track } from "@/lib/track";
 
 type RatingStatus = "idle" | "rating" | "failed" | "limitReached";
