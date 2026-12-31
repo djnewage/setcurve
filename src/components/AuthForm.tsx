@@ -5,8 +5,9 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth";
-import { getAuthMessage } from "@/lib/authMessages";
+import { getAuthMessage, isExpectedAuthError } from "@/lib/authMessages";
 import { auth } from "@/lib/firebaseClient";
+import { reportError } from "@/lib/reportError";
 
 export default function AuthForm() {
   const [email, setEmail] = useState("");
@@ -37,7 +38,10 @@ export default function AuthForm() {
         await signInWithEmailAndPassword(auth, email, password);
       }
     } catch (error) {
-      console.error("Could not sign in", error);
+      if (!isExpectedAuthError(error)) {
+        reportError("sign in", error);
+      }
+
       setErrorMessage(getAuthMessage(error));
       setIsSubmitting(false);
     }
