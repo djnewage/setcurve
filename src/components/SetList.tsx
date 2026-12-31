@@ -1,9 +1,11 @@
+import { getEnergyNote } from "@/lib/energyLabel";
 import { getMix } from "@/lib/mixes";
 import type { Track } from "@/lib/track";
 import MixBadge from "./MixBadge";
 
 interface SetListProps {
   tracks: Track[];
+  curve: number[];
   onSwap: (firstId: string, secondId: string) => void;
   onRemove: (trackId: string) => void;
 }
@@ -11,7 +13,12 @@ interface SetListProps {
 const moveButtonStyle =
   "rounded px-1.5 py-0.5 text-faint hover:bg-elevated hover:text-ink disabled:invisible";
 
-export default function SetList({ tracks, onSwap, onRemove }: SetListProps) {
+export default function SetList({
+  tracks,
+  curve,
+  onSwap,
+  onRemove,
+}: SetListProps) {
   if (!tracks.length) {
     return (
       <p className="text-sm text-faint">
@@ -23,7 +30,8 @@ export default function SetList({ tracks, onSwap, onRemove }: SetListProps) {
   return (
     <ol className="rounded-lg border border-elevated px-3 text-sm">
       {tracks.map((track, index) => {
-        const { id, title, artist, key, bpm } = track;
+        const { id, title, artist, key, bpm, energy } = track;
+        const energyNote = getEnergyNote(energy, curve[index]);
         const previousTrack = tracks[index - 1];
         const nextTrack = tracks[index + 1];
 
@@ -68,6 +76,9 @@ export default function SetList({ tracks, onSwap, onRemove }: SetListProps) {
                 Remove
               </button>
             </div>
+            {energyNote && (
+              <p className="pl-8 text-xs text-stretch">{energyNote}</p>
+            )}
           </li>
         );
       })}

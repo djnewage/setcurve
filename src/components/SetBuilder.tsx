@@ -48,6 +48,7 @@ export default function SetBuilder() {
         </header>
         <SetList
           tracks={setTracks}
+          curve={curve}
           onSwap={swapTracks}
           onRemove={removeFromSet}
         />

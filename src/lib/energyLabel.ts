@@ -14,3 +14,17 @@ export function getEnergyLabel(energy: number): string {
 
   return "Peak";
 }
+
+const NOTICEABLE_GAP = 2;
+
+// Says when a song is well off its bar on the curve, or returns an empty string
+export function getEnergyNote(
+  energy: number | null,
+  targetEnergy: number,
+): string {
+  if (energy === null || Math.abs(energy - targetEnergy) < NOTICEABLE_GAP) {
+    return "";
+  }
+
+  return `Energy ${energy} (${getEnergyLabel(energy)}), you wanted ${targetEnergy} (${getEnergyLabel(targetEnergy)})`;
+}
