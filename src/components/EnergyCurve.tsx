@@ -41,30 +41,32 @@ export default function EnergyCurve({
   return (
     <section className="flex flex-col gap-2 rounded-lg border border-elevated bg-surface p-3">
       <header className="flex flex-wrap items-center gap-2">
-        <h2 className="font-medium">Energy curve</h2>
-        <p className="min-w-48 flex-1 text-xs text-faint">
+        <h2 className="mr-auto font-medium sm:mr-0">Energy curve</h2>
+        <p className="order-last basis-full text-xs text-faint sm:order-none sm:min-w-48 sm:flex-1">
           The energy you want at each point in the night. Picks are matched to
           it. Drag a bar to change it.
         </p>
-        <button
-          type="button"
-          aria-label="Remove the last slot"
-          onClick={onRemoveSlot}
-          className="rounded bg-elevated px-2.5 py-1 hover:bg-line"
-        >
-          −
-        </button>
-        <span className="font-mono text-xs text-faint">
-          {curve.length} tracks
-        </span>
-        <button
-          type="button"
-          aria-label="Add a slot"
-          onClick={onAddSlot}
-          className="rounded bg-elevated px-2.5 py-1 hover:bg-line"
-        >
-          +
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Remove the last slot"
+            onClick={onRemoveSlot}
+            className="rounded bg-elevated px-2.5 py-1 hover:bg-line"
+          >
+            −
+          </button>
+          <span className="font-mono text-xs text-faint">
+            {curve.length} tracks
+          </span>
+          <button
+            type="button"
+            aria-label="Add a slot"
+            onClick={onAddSlot}
+            className="rounded bg-elevated px-2.5 py-1 hover:bg-line"
+          >
+            +
+          </button>
+        </div>
       </header>
       <div className="flex gap-2">
         <ul className="relative h-32 w-18 shrink-0 text-right text-xs text-faint">
