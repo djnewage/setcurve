@@ -8,6 +8,7 @@ import {
 import { getAuthMessage, isExpectedAuthError } from "@/lib/authMessages";
 import { auth } from "@/lib/firebaseClient";
 import { reportError } from "@/lib/reportError";
+import ResetPassword from "./ResetPassword";
 import ThemeToggle from "./ThemeToggle";
 
 export default function AuthForm() {
@@ -95,6 +96,8 @@ export default function AuthForm() {
           {isSubmitting ? "One moment…" : submitLabel}
         </button>
       </form>
+
+      {!isNewAccount && <ResetPassword email={email} />}
 
       <button
         type="button"

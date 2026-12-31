@@ -8,10 +8,10 @@ Sign up with any email and a password, then choose **Use the starter crate** to 
 
 ## What works
 
-- **Accounts:** sign up, sign in and sign out. Each user can reach only their own data.
+- **Accounts:** sign up, sign in, sign out and reset a forgotten password. Each user can reach only their own data.
 - **Crate:** import a JSON file, or add, edit and delete tracks. Skipped rows say why.
 - **Energy ratings:** Claude estimates each track's energy from 1 to 10. You can change any score.
-- **Set builder:** drag the energy curve, then add one of the top three next tracks.
+- **Set builder:** drag the energy curve, then add one of the top three next tracks. A note appears when a song is well off the curve.
 - **Fill the rest:** one button fills the empty slots and leaves your own picks alone.
 - **Clash warnings:** each mix is marked good, a stretch or a clash, and checked again when you reorder.
 - **Light and dark themes:** the choice is remembered in the browser.
@@ -36,8 +36,8 @@ The scoring is plain, tested code in `src/lib/scoring.ts`, so the same crate alw
 - **One set per account.** You can't save several sets or export one to Serato.
 - **Fixed scoring weights.** I cut the sliders for tuning them to keep the time for testing the main path.
 - **Reordering uses buttons.** I cut drag and drop because buttons also work with a keyboard.
-- **No password reset or email verification.**
-- **Sign-in, saving and the screens were tested by hand.** The unit tests cover the scoring, import, ratings and set filling.
+- **No email verification.** Anyone can sign up without proving they own the email.
+- **Sign-in, saving and the screens were tested by hand.** The unit tests cover the scoring, mixes, import, ratings, energy notes and set filling.
 
 ## Run it
 
