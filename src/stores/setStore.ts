@@ -16,6 +16,7 @@ interface SetState {
   saveNow: () => Promise<void>;
   addToSet: (trackId: string) => void;
   removeFromSet: (trackId: string) => void;
+  swapTracks: (firstId: string, secondId: string) => void;
   skipTrack: (trackId: string) => void;
   clearSkipped: () => void;
   setEnergy: (slot: number, energy: number) => void;
@@ -94,6 +95,19 @@ export const useSetStore = create<SetState>()((set, get) => {
     removeFromSet: (trackId) => {
       changeSet({
         trackIds: get().trackIds.filter((id) => id !== trackId),
+        skippedIds: [],
+      });
+    },
+
+    swapTracks: (firstId, secondId) => {
+      const { trackIds } = get();
+      const firstIndex = trackIds.indexOf(firstId);
+      const secondIndex = trackIds.indexOf(secondId);
+
+      changeSet({
+        trackIds: trackIds
+          .with(firstIndex, secondId)
+          .with(secondIndex, firstId),
         skippedIds: [],
       });
     },

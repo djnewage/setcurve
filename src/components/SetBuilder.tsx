@@ -12,6 +12,7 @@ export default function SetBuilder() {
   const setEnergy = useSetStore((state) => state.setEnergy);
   const addSlot = useSetStore((state) => state.addSlot);
   const removeSlot = useSetStore((state) => state.removeSlot);
+  const swapTracks = useSetStore((state) => state.swapTracks);
   const removeFromSet = useSetStore((state) => state.removeFromSet);
 
   // Leaves out tracks that have been deleted from the crate
@@ -40,7 +41,11 @@ export default function SetBuilder() {
           </h2>
           <SaveStatus />
         </header>
-        <SetList tracks={setTracks} onRemove={removeFromSet} />
+        <SetList
+          tracks={setTracks}
+          onSwap={swapTracks}
+          onRemove={removeFromSet}
+        />
       </section>
 
       {isFull && (
