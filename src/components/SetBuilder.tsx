@@ -20,10 +20,12 @@ export default function SetBuilder() {
   const setTracks = trackIds.flatMap(
     (trackId) => crate.find(({ id }) => id === trackId) ?? [],
   );
+  // On phones the builder comes first, once there are songs to build with
+  const phoneOrder = crate.length ? "max-lg:order-first" : "";
   const isFull = setTracks.length >= curve.length;
 
   return (
-    <section className="flex min-w-0 flex-col gap-5">
+    <section className={`flex min-w-0 flex-col gap-5 ${phoneOrder}`}>
       <EnergyCurve
         curve={curve}
         filledCount={setTracks.length}
