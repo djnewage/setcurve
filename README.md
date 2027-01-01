@@ -37,6 +37,7 @@ The scoring is plain, tested code in `src/lib/scoring.ts`, so the same crate alw
 - **One set per account.** Saving several sets is what I'd build next.
 - **No email verification.** Anyone can sign up without proving they own the email.
 - **Energy is an estimate.** Claude reads the song details and doesn't hear the audio.
+- **Key clashes are subjective.** Every DJ hears keys differently. Setcurve follows the standard Camelot rules, and you can't change them to match your own ear yet.
 
 ## Run it
 
